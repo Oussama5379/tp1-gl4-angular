@@ -4,8 +4,8 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
     selector: 'app-counter',
     templateUrl: './counter.component.html',
     styleUrls: ['./counter.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    changeDetection: ChangeDetectionStrategy.Eager
+    
 })
 export class CounterComponent {
   @Input()
