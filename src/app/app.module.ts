@@ -28,6 +28,7 @@ import { NgclassComponent } from "./directives/ngclass/ngclass.component";
 import { TodoComponent } from "./todo/todo/todo.component";
 
 import { HighlightDirective } from "./directives/highlight.directive";
+import { ArcEnCielDirective } from "./directives/arc-en-ciel.directive";
 
 import { Btc2usdPipe } from "./pipes/btc2usd.pipe";
 import { AppRoutingModule } from "./app-routing.module";
@@ -99,6 +100,7 @@ import { SliderComponent } from "./rxjs/slider/slider.component";
     ToastrModule.forRoot(), // ToastrModule added
     AppRoutingModule,
     ReactiveFormsModule,
+    ArcEnCielDirective,
     ServiceWorkerModule.register("ngsw-worker.js", {
       enabled: !isDevMode(),
       // Register the ServiceWorker as soon as the application is stable
