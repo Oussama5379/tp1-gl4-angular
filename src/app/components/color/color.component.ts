@@ -1,8 +1,10 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
+import { ArcEnCielDirective } from "../../directives/arc-en-ciel.directive";
 
 @Component({
     selector: "app-color",
+    imports: [ArcEnCielDirective],
     templateUrl: "./color.component.html",
     styleUrls: ["./color.component.css"],
     changeDetection: ChangeDetectionStrategy.Eager
