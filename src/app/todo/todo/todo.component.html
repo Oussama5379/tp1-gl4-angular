@@ -1,18 +1,34 @@
-<div class="row">
-  <div class="col">
-    <ol class="list-group">
-      @for (todo of todos; track todo) {
-        <li class="list-group-item">
-          {{todo.name}} : {{todo.content}}
-          <i (click)="deleteTodo(todo)" class="fa fa-trash" aria-hidden="true"></i>
-        </li>
-      }
-    </ol>
-  </div>
-  <div class="col">
-    name: <input [(ngModel)]="todo.name" type="text" class="form-control">
-    content: <input [(ngModel)]="todo.content" type="text" class="form-control">
-    <button (click)="addTodo()" [disabled]="!todo.name.trim() || !todo.content.trim()"
-    class="btn btn-primary m-2">add</button>
+<div class="todo-board">
+  <form class="todo-form" (submit)="$event.preventDefault(); addTodo()">
+    <input [(ngModel)]="todo.name" name="name" type="text" placeholder="name" aria-label="Todo name">
+    <input [(ngModel)]="todo.content" name="content" type="text" placeholder="content" aria-label="Todo content">
+    <button type="submit" [disabled]="!todo.name.trim() || !todo.content.trim()">add</button>
+  </form>
+
+  <div class="todo-columns">
+    @for (status of statuses; track status) {
+      <section class="todo-column" [class.waiting-column]="status === 'waiting'"
+        [class.progress-column]="status === 'in progress'" [class.done-column]="status === 'done'">
+        <h2>{{ getStatusLabel(status) }}</h2>
+        <ol class="todo-list">
+          @for (todo of getTodosByStatus(status); track todo) {
+            <li class="todo-item">
+              <div class="todo-text">
+                <strong>{{ todo.name }}</strong>
+                <span>{{ todo.content }}</span>
+              </div>
+              <select [(ngModel)]="todo.status" [name]="'status-' + todo.id"
+                [attr.aria-label]="'Status of ' + todo.name">
+                @for (availableStatus of statuses; track availableStatus) {
+                  <option [value]="availableStatus">{{ availableStatus }}</option>
+                }
+              </select>
+              <button type="button" (click)="deleteTodo(todo)" class="delete-button"
+                [attr.aria-label]="'Delete ' + todo.name">&times;</button>
+            </li>
+          }
+        </ol>
+      </section>
+    }
   </div>
 </div>
