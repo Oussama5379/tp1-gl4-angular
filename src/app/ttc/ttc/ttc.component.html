@@ -1,0 +1,27 @@
+<div class="card ttc">
+  <div class="card-header">Calcul du prix TTC</div>
+  <div class="card-body">
+    <label class="form-label" for="quantity">Quantité</label>
+    <input id="quantity" type="number" min="1" step="1" class="form-control mb-2"
+      [(ngModel)]="quantity">
+
+    <label class="form-label" for="unitPrice">Prix unitaire HT</label>
+    <input id="unitPrice" type="number" min="0" class="form-control mb-2"
+      [(ngModel)]="unitPrice">
+
+    <label class="form-label" for="tva">TVA (%)</label>
+    <input id="tva" type="number" min="0" class="form-control mb-3"
+      [(ngModel)]="tva">
+
+    <ul class="list-group">
+      <li class="list-group-item">Prix HT : {{ priceHT() | currency: 'TND' }}</li>
+      @if (discountRate()) {
+        <li class="list-group-item text-success">
+          Remise ({{ discountRate() | percent }}) : -{{ discountAmount() | currency: 'TND' }}
+        </li>
+      }
+      <li class="list-group-item">TVA : {{ tvaAmount() | currency: 'TND' }}</li>
+      <li class="list-group-item active">Prix TTC : {{ priceTTC() | currency: 'TND' }}</li>
+    </ul>
+  </div>
+</div>
