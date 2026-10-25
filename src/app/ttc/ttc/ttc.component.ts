@@ -8,18 +8,15 @@ import { TTC_DEFAULTS } from '../model/ttc.config';
   selector: 'app-ttc',
   templateUrl: './ttc.component.html',
   styleUrls: ['./ttc.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, CurrencyPipe, PercentPipe],
 })
 export class TtcComponent {
   private ttcService = inject(TtcService);
 
-  /* Les valeurs saisies par l'utilisateur */
   quantity = signal<number>(TTC_DEFAULTS.quantity);
   unitPrice = signal<number>(TTC_DEFAULTS.unitPrice);
   tva = signal<number>(TTC_DEFAULTS.tva);
 
-  /* Les valeurs dérivées, recalculées uniquement quand leurs dépendances changent */
   priceHT = computed(() => this.quantity() * this.unitPrice());
   discountRate = computed(() => this.ttcService.getDiscountRate(this.quantity()));
   discountAmount = computed(() => this.priceHT() * this.discountRate());

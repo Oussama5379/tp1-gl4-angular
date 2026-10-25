@@ -1,40 +1,56 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Todo, TodoStatus } from '../model/todo';
 import { TodoService } from '../service/todo.service';
-import { FormsModule } from '@angular/forms';
 
 @Component({
-    selector: 'app-todo',
-    templateUrl: './todo.component.html',
-    styleUrls: ['./todo.component.css'],
-    providers: [TodoService],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule]
+  selector: 'app-todo',
+  templateUrl: './todo.component.html',
+  styleUrls: ['./todo.component.css'],
+  imports: [FormsModule],
 })
 export class TodoComponent {
   private todoService = inject(TodoService);
 
   readonly statuses: TodoStatus[] = ['waiting', 'in progress', 'done'];
-  todos: Todo[] = [];
-  todo = new Todo();
 
-  constructor() {
-    this.todos = this.todoService.getTodos();
+  // Champs du formulaire
+  name = signal('');
+  content = signal('');
+
+  // Bouton "add" désactivé si un champ est vide
+  isFormInvalid = computed(() => !this.name().trim() || !this.content().trim());
+
+  // Les 3 listes, recalculées automatiquement quand les todos changent
+  todosByStatus = computed(() => {
+    const result: Record<TodoStatus, Todo[]> = {
+      'waiting': [],
+      'in progress': [],
+      'done': [],
+    };
+    for (const todo of this.todoService.todos()) {
+      result[todo.status()].push(todo);   
   }
+    return result;
+  });
+
   addTodo(): void {
-    this.todoService.addTodo(this.todo);
-    this.todo = new Todo();
+    this.todoService.addTodo(this.name(), this.content());
+    this.name.set('');
+    this.content.set('');
   }
 
   deleteTodo(todo: Todo): void {
-    this.todoService.deleteTodo(todo);
+    this.todoService.deleteTodo(todo.id);
   }
 
-  getTodosByStatus(status: TodoStatus): Todo[] {
-    return this.todos.filter((todo) => todo.status === status);
-  }
 
   getStatusLabel(status: TodoStatus): string {
-    return `${status === 'waiting' ? 'Waiting' : status === 'in progress' ? 'In Progress' : 'Done'} Todos`;
+    const labels: Record<TodoStatus, string> = {
+      waiting: 'Waiting Todos',
+      'in progress': 'In Progress Todos',
+      done: 'Done Todos',
+    };
+    return labels[status];
   }
 }

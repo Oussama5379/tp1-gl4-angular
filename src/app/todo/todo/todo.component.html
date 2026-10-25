@@ -1,8 +1,8 @@
 <div class="todo-board">
-  <form class="todo-form" (submit)="$event.preventDefault(); addTodo()">
-    <input [(ngModel)]="todo.name" name="name" type="text" placeholder="name" aria-label="Todo name">
-    <input [(ngModel)]="todo.content" name="content" type="text" placeholder="content" aria-label="Todo content">
-    <button type="submit" [disabled]="!todo.name.trim() || !todo.content.trim()">add</button>
+  <form class="todo-form" (submit)="addTodo()">
+    <input [(ngModel)]="name" name="name" type="text" placeholder="name" >
+    <input [(ngModel)]="content" name="content" type="text" placeholder="content" >
+    <button type="submit" (click)="addTodo()" [disabled]="isFormInvalid()">add</button>
   </form>
 
   <div class="todo-columns">
@@ -11,7 +11,7 @@
         [class.progress-column]="status === 'in progress'" [class.done-column]="status === 'done'">
         <h2>{{ getStatusLabel(status) }}</h2>
         <ol class="todo-list">
-          @for (todo of getTodosByStatus(status); track todo) {
+          @for (todo of todosByStatus()[status]; track todo.id) {
             <li class="todo-item">
               <div class="todo-text">
                 <strong>{{ todo.name }}</strong>

@@ -1,15 +1,14 @@
-/**
- * Valeurs par défaut du calculateur TTC
- */
+
+ // Valeurs par défaut du calculateur TTC
+
 export const TTC_DEFAULTS = {
   quantity: 1,
   unitPrice: 0,
   tva: 18,
 } as const;
 
-/**
- * Une tranche de remise : à partir de minQuantity pièces on applique rate
- */
+// Une tranche de remise : à partir de minQuantity pièces on applique rate
+ 
 export interface DiscountTier {
   minQuantity: number;
   rate: number;
