@@ -1,7 +1,18 @@
-import { Component, OnInit, ChangeDetectionStrategy, inject, input, effect } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectionStrategy,
+  inject,
+  input,
+  effect,
+} from '@angular/core';
 import { Cv } from '../model/cv';
 import { CvService } from '../services/cv.service';
-import { ActivatedRoute, Router, withComponentInputBinding } from '@angular/router';
+import {
+  ActivatedRoute,
+  Router,
+  withComponentInputBinding,
+} from '@angular/router';
 import { ToastrService } from '@openng/ngx-toastr';
 import { APP_ROUTES } from '../../../config/routes.config';
 import { AuthService } from '../../auth/services/auth.service';
@@ -9,11 +20,11 @@ import { DefaultImagePipe } from '../pipes/default-image.pipe';
 import { rxResource } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'app-details-cv',
-    templateUrl: './details-cv.component.html',
-    styleUrls: ['./details-cv.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [DefaultImagePipe]
+  selector: 'app-details-cv',
+  templateUrl: './details-cv.component.html',
+  styleUrls: ['./details-cv.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [DefaultImagePipe],
 })
 export class DetailsCvComponent {
   private cvService = inject(CvService);
@@ -45,7 +56,7 @@ export class DetailsCvComponent {
       },
       error: () => {
         this.toastr.error(
-          `Problème avec le serveur veuillez contacter l'admin`
+          `Problème avec le serveur veuillez contacter l'admin`,
         );
       },
     });
