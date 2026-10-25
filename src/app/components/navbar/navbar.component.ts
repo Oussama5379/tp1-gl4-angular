@@ -5,17 +5,16 @@ import { ToastrService } from '@openng/ngx-toastr';
 import { APP_ROUTES } from '../../../config/routes.config';
 
 @Component({
-    selector: 'app-navbar',
-    templateUrl: './navbar.component.html',
-    styleUrls: ['./navbar.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterLinkActive, RouterLink]
+  selector: 'app-navbar',
+  templateUrl: './navbar.component.html',
+  styleUrls: ['./navbar.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLinkActive, RouterLink],
 })
 export class NavbarComponent {
   authService = inject(AuthService);
   private router = inject(Router);
   private toastr = inject(ToastrService);
-
 
   logout() {
     this.authService.logout();
