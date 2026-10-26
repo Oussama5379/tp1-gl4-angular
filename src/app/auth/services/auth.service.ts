@@ -9,9 +9,9 @@ import { ConnectedUser } from '../model/connected-user';
 @Injectable({
   providedIn: 'root',
 })
+
 export class AuthService {
   private http = inject(HttpClient);
-
   #user = signal<ConnectedUser | null>(null);
   user = this.#user.asReadonly();
   isAuthenticated = computed(() => !!this.#user());

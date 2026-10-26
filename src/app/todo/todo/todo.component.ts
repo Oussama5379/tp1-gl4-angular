@@ -44,12 +44,11 @@ export class TodoComponent {
     this.todoService.deleteTodo(todo.id);
   }
 
-
   getStatusLabel(status: TodoStatus): string {
     const labels: Record<TodoStatus, string> = {
-      waiting: 'Waiting Todos',
+      'waiting': 'Waiting Todos',
       'in progress': 'In Progress Todos',
-      done: 'Done Todos',
+      'done': 'Done Todos',
     };
     return labels[status];
   }

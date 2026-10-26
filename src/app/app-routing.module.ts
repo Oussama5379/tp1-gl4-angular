@@ -13,6 +13,7 @@ import { CvComponent } from './cv/cv/cv.component';
 import { DetailsCvComponent } from './cv/details-cv/details-cv.component';
 import { RhComponent } from './optimizationPattern/rh/rh.component';
 import { TtcComponent } from './ttc/ttc/ttc.component';
+import { Ttc2Component } from './ttc2/ttc2.component';
 
 const routes: Route[] = [
   { path: 'login', component: LoginComponent },
@@ -30,6 +31,7 @@ const routes: Route[] = [
       { path: 'todo', component: TodoComponent },
       { path: 'word', component: MiniWordComponent },
       { path: 'ttc', component: TtcComponent },
+      { path: 'ttc2', component: Ttc2Component },
     ],
   },
   {

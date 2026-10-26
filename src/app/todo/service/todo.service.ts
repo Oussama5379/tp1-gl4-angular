@@ -8,7 +8,7 @@ export class TodoService {
   private nextId = 1;
   private readonly _todos = signal<Todo[]>([]);
 
-  /** Lecture seule : les composants ne peuvent pas modifier le signal directement */
+  // Lecture seule : les composants ne peuvent pas modifier le signal directement
   readonly todos = this._todos.asReadonly();
 
   addTodo(name: string, content: string): void {
