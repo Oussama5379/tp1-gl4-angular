@@ -16,7 +16,8 @@ import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ToastrModule } from '@openng/ngx-toastr';
-import { AppRoutingModule } from './app/app-routing.module';
+import { provideRouter, withComponentInputBinding } from "@angular/router";
+import { routes } from "./app/app.routes";
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { AppComponent } from './app/app.component';
 
@@ -24,11 +25,11 @@ bootstrapApplication(AppComponent, {
   providers: [
     provideZoneChangeDetection(),
     importProvidersFrom(
-      BrowserModule,
+      BrowserModule,      ReactiveFormsModule,
+
       FormsModule,
       BrowserAnimationsModule, // required animations module
       ToastrModule.forRoot(), // ToastrModule added
-      AppRoutingModule,
       ReactiveFormsModule,
       ServiceWorkerModule.register('ngsw-worker.js', {
         enabled: !isDevMode(),
@@ -37,7 +38,7 @@ bootstrapApplication(AppComponent, {
         registrationStrategy: 'registerWhenStable:30000',
       }),
     ),
-
+    provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withXhr(), withInterceptors([authInterceptor])),
   ],
 }).catch((err) => console.error(err));

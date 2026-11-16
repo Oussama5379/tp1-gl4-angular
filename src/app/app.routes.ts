@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Route } from '@angular/router';
+import { Route } from "@angular/router";
 import { TodoComponent } from './todo/todo/todo.component';
 import { MiniWordComponent } from './directives/mini-word/mini-word.component';
 import { ColorComponent } from './components/color/color.component';
@@ -15,7 +14,7 @@ import { RhComponent } from './optimizationPattern/rh/rh.component';
 import { TtcComponent } from './ttc/ttc/ttc.component';
 import { Ttc2Component } from './ttc2/ttc2.component';
 
-const routes: Route[] = [
+export const routes: Route[] = [
   { path: 'login', component: LoginComponent },
   { path: 'rh', component: RhComponent },
   {
@@ -42,12 +41,4 @@ const routes: Route[] = [
   { path: '**', component: NF404Component },
 ];
 
-@NgModule({
-  imports: [
-    RouterModule.forRoot(routes, {
-      bindToComponentInputs: true,
-    }),
-  ],
-  exports: [RouterModule],
-})
-export class AppRoutingModule {}
+
