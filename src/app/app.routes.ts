@@ -13,6 +13,7 @@ import { DetailsCvComponent } from './cv/details-cv/details-cv.component';
 import { RhComponent } from './optimizationPattern/rh/rh.component';
 import { TtcComponent } from './ttc/ttc/ttc.component';
 import { Ttc2Component } from './ttc2/ttc2.component';
+import { MasterDetailsCvComponent } from "./master-details-cv/master-details-cv.component";
 
 export const routes: Route[] = [
   { path: 'login', component: LoginComponent },
@@ -22,6 +23,13 @@ export const routes: Route[] = [
     component: CvComponent,
   },
   { path: 'cv/add', component: AddCvComponent, canActivate: [authGuard] },
+  {
+    path: 'cv/list',
+    component: MasterDetailsCvComponent,
+    children: [
+      { path: ':id', component: DetailsCvComponent },
+    ],
+  },
   { path: 'cv/:id', component: DetailsCvComponent },
   {
     path: '',
