@@ -22,7 +22,8 @@ export class ProductsComponent {
   products$: Observable<Product[]>;
   constructor(private productService:ProductService) {
     this.products$=this.settings$.pipe(
-      concatMap((settings$)=>this.productService.getProducts(settings$)),
+      concatMap((settings)=>this.productService.getProducts(settings)),
+      takeWhile((response) => response.skip + response.limit < response.total, true),
       map((response)=>response.products),
       scan((allProducts, newProducts) => [...allProducts, ...newProducts], [] as Product[])
     )
