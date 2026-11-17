@@ -17,8 +17,15 @@ import { Settings } from "./dto/product-settings.dto";
   styleUrls: ["./products.component.css"],
 })
 export class ProductsComponent {
-  /* Todo : Faire le nécessaire pour créer le flux des produits à afficher */
-  /* Tips : vous pouvez voir les différents imports non utilisés et vous en inspirer */
-  products$!: Observable<Product[]>;
-  constructor() {}
+  settings$= new BehaviorSubject<Settings>({limit:12,skip:0});
+  
+  products$: Observable<Product[]>;
+  constructor(private productService:ProductService) {
+    this.products$=this.settings$.pipe(
+      concatMap((settings$)=>this.productService.getProducts(settings$)),
+      map((response)=>response.products)
+
+    )
+    
+  }
 }
