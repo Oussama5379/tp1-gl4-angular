@@ -23,9 +23,21 @@ export class ProductsComponent {
   constructor(private productService:ProductService) {
     this.products$=this.settings$.pipe(
       concatMap((settings$)=>this.productService.getProducts(settings$)),
-      map((response)=>response.products)
-
+      map((response)=>response.products),
+      scan((allProducts, newProducts) => [...allProducts, ...newProducts], [] as Product[])
     )
     
   }
+
+  loadMore(){
+    const current=this.settings$.value;
+    this.settings$.next({
+      limit:current.limit,
+      skip:current.skip+current.limit,
+    });
+  }
+
+
+
+
 }
