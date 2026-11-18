@@ -15,6 +15,7 @@ import { TtcComponent } from './ttc/ttc/ttc.component';
 import { Ttc2Component } from './ttc2/ttc2.component';
 import { CountryCurrencySelectorComponent } from './tp2/currency-selector/country-currency-selector.component';
 import { ProductsFilterComponent } from './tp2/products-filter/products-filter.component';
+import { AutocompleteComponent } from "./cv/autocomplete/autocomplete.component";
 
 export const routes: Route[] = [
   { path: 'login', component: LoginComponent },
@@ -24,6 +25,7 @@ export const routes: Route[] = [
     component: CvComponent,
   },
   { path: 'cv/add', component: AddCvComponent, canActivate: [authGuard] },
+  { path:'cv/search', component: AutocompleteComponent},
   { path: 'cv/:id', component: DetailsCvComponent },
   {
     path: '',
