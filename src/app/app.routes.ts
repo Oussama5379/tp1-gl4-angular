@@ -13,6 +13,8 @@ import { DetailsCvComponent } from './cv/details-cv/details-cv.component';
 import { RhComponent } from './optimizationPattern/rh/rh.component';
 import { TtcComponent } from './ttc/ttc/ttc.component';
 import { Ttc2Component } from './ttc2/ttc2.component';
+import { CountryCurrencySelectorComponent } from './tp2/currency-selector/country-currency-selector.component';
+import { ProductsFilterComponent } from './tp2/products-filter/products-filter.component';
 
 export const routes: Route[] = [
   { path: 'login', component: LoginComponent },
@@ -31,6 +33,8 @@ export const routes: Route[] = [
       { path: 'word', component: MiniWordComponent },
       { path: 'ttc', component: TtcComponent },
       { path: 'ttc2', component: Ttc2Component },
+      { path: 'currency-selector', component: CountryCurrencySelectorComponent },
+      { path: 'products-filter', component: ProductsFilterComponent },
     ],
   },
   {

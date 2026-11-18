@@ -79,6 +79,18 @@
                           routerLinkActive="active text-primary"
                           >TTC</a
                           >
+                          <a
+                            class="nav-link"
+                            [routerLink]="['currency-selector']"
+                            routerLinkActive="active text-primary"
+                            >Currency</a
+                            >
+                          <a
+                            class="nav-link"
+                            [routerLink]="['products-filter']"
+                            routerLinkActive="active text-primary"
+                            >Products</a
+                            >
                         @if (!authService.isAuthenticated()) {
                           <a
                             class="nav-link"
