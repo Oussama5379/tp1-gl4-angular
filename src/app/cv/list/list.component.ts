@@ -1,15 +1,11 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, input } from "@angular/core";
+import { Component, Input, Output, EventEmitter } from "@angular/core";
 import { Cv } from "../model/cv";
-import { NgClass } from "@angular/common";
-import { ItemComponent } from "../item/item.component";
 
 @Component({
-    selector: "app-list",
-    templateUrl: "./list.component.html",
-    styleUrls: ["./list.component.css"],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgClass, ItemComponent]
+  selector: "app-list",
+  templateUrl: "./list.component.html",
+  styleUrls: ["./list.component.css"],
 })
 export class ListComponent {
-  cvs=input.required<Cv[]>();
+  @Input() cvs: Cv[] | null = [];
 }

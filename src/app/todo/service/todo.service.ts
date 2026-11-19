@@ -1,22 +1,54 @@
-import { Injectable, signal } from '@angular/core';
-import { Todo, TodoStatus } from '../model/todo';
+import { Injectable } from '@angular/core';
+import { Todo } from '../model/todo';
+import { LoggerService } from '../../services/logger.service';
+
+let n = 1;
 
 @Injectable({
   providedIn: 'root',
 })
 export class TodoService {
-  private nextId = 1;
-  private readonly _todos = signal<Todo[]>([]);
+  private todos: Todo[] = [];
+  constructor(private loggerService: LoggerService) {}
 
-  // Lecture seule : les composants ne peuvent pas modifier le signal directement
-  readonly todos = this._todos.asReadonly();
-
-  addTodo(name: string, content: string): void {
-    const todo = new Todo(this.nextId++, name.trim(), content.trim());
-    this._todos.update((todos) => [...todos, todo]);
+  /**
+   * elle retourne la liste des todos
+   *
+   * @returns Todo[]
+   */
+  getTodos(): Todo[] {
+    return this.todos;
   }
 
-  deleteTodo(id: number): void {
-    this._todos.update((todos) => todos.filter((t) => t.id !== id));
+  /**
+   *Elle permet d'ajouter un todo
+   *
+   * @param todo: Todo
+   *
+   */
+  addTodo(todo: Todo): void {
+    this.todos.push(todo);
+  }
+
+  /**
+   * Delete le todo s'il existe
+   *
+   * @param todo: Todo
+   * @returns boolean
+   */
+  deleteTodo(todo: Todo): boolean {
+    const index = this.todos.indexOf(todo);
+    if (index > -1) {
+      this.todos.splice(index, 1);
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Logger la liste des todos
+   */
+  logTodos() {
+    this.loggerService.logger(this.todos);
   }
 }

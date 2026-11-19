@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from "@angular/core";
+import { Injectable } from "@angular/core";
 import { Cv } from "../model/cv";
 import { Observable, Subject } from "rxjs";
 import { HttpClient, HttpParams } from "@angular/common/http";
@@ -8,19 +8,16 @@ import { API } from "../../../config/api.config";
   providedIn: "root",
 })
 export class CvService {
-  private http = inject(HttpClient);
-
   private cvs: Cv[] = [];
   /**
-   * un signal qui va contenir le cv selectionné
+   * Le subject permettant de créer le flux des cvs sélectionnés
    */
-  #selectedCv = signal<Cv | null>(null);
+  #selectCvSuject$ = new Subject<Cv>();
   /**
-   * un signal read-only qui va etre exposé aux composants
+   * Le flux des cvs sélectionnés
    */
-  selectedCv = this.#selectedCv.asReadonly();
-
-  constructor() {
+  selectCv$ = this.#selectCvSuject$.asObservable();
+  constructor(private http: HttpClient) {
     this.cvs = [
       new Cv(1, "aymen", "sellaouti", "teacher", "as.jpg", "1234", 40),
       new Cv(2, "skander", "sellaouti", "enfant", "       ", "1234", 4),
@@ -127,11 +124,11 @@ export class CvService {
   }
 
   /**
-   * mettre a jour le cv selectionné
+   * Permet d'ajouter un cv au flux des cvs sélectionnés
    *
-   * @param cv : Le cv à utiliser pour changer la valeur du signal avec le cv selectionné
+   * @param cv : Le cv à ajouter dans le flux des cvs sélectionnés
    */
   selectCv(cv: Cv) {
-    this.#selectedCv.set(cv);
+    this.#selectCvSuject$.next(cv);
   }
 }
