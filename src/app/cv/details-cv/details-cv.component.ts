@@ -1,53 +1,37 @@
-import {
-  Component,
-  OnInit,
-  ChangeDetectionStrategy,
-  inject,
-  input,
-  effect,
-} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Cv } from '../model/cv';
 import { CvService } from '../services/cv.service';
-import {
-  ActivatedRoute,
-  Router,
-  withComponentInputBinding,
-} from '@angular/router';
-import { ToastrService } from '@openng/ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 import { APP_ROUTES } from '../../../config/routes.config';
 import { AuthService } from '../../auth/services/auth.service';
-import { DefaultImagePipe } from '../pipes/default-image.pipe';
-import { rxResource } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-details-cv',
   templateUrl: './details-cv.component.html',
   styleUrls: ['./details-cv.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DefaultImagePipe],
 })
-export class DetailsCvComponent {
-  private cvService = inject(CvService);
-  private router = inject(Router);
-  private activatedRoute = inject(ActivatedRoute);
-  private toastr = inject(ToastrService);
-  authService = inject(AuthService);
+export class DetailsCvComponent implements OnInit {
+  cv: Cv | null = null;
+  constructor(
+    private cvService: CvService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+    private toastr: ToastrService,
+    public authService: AuthService
+  ) {}
 
-  id = input.required<string>();
-
-  cvResource = rxResource({
-    params: () => +this.id(),
-    stream: ({ params: id }) => this.cvService.getCvById(id),
-  });
-
-  constructor() {
-    effect(() => {
-      if (this.cvResource.error()) {
-        this.router.navigate([APP_ROUTES.cv]);
-      }
-    });
+  ngOnInit() {
+    const id = this.activatedRoute.snapshot.params['id'];
+    this.cvService.getCvById(+id).subscribe({
+        next: (cv) => {
+          this.cv = cv;
+        },
+        error: (e) => {
+          this.router.navigate([APP_ROUTES.cv]);
+        },
+      });
   }
-
   deleteCv(cv: Cv) {
     this.cvService.deleteCvById(cv.id).subscribe({
       next: () => {
@@ -56,7 +40,7 @@ export class DetailsCvComponent {
       },
       error: () => {
         this.toastr.error(
-          `Problème avec le serveur veuillez contacter l'admin`,
+          `Problème avec le serveur veuillez contacter l'admin`
         );
       },
     });
