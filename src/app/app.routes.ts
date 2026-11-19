@@ -13,6 +13,7 @@ import { DetailsCvComponent } from './cv/details-cv/details-cv.component';
 import { RhComponent } from './optimizationPattern/rh/rh.component';
 import { TtcComponent } from './ttc/ttc/ttc.component';
 import { Ttc2Component } from './ttc2/ttc2.component';
+import { MasterDetailsCvComponent } from "./master-details-cv/master-details-cv.component";
 import { CountryCurrencySelectorComponent } from './tp2/currency-selector/country-currency-selector.component';
 import { ProductsFilterComponent } from './tp2/products-filter/products-filter.component';
 import { AutocompleteComponent } from "./cv/autocomplete/autocomplete.component";
@@ -25,6 +26,13 @@ export const routes: Route[] = [
     component: CvComponent,
   },
   { path: 'cv/add', component: AddCvComponent, canActivate: [authGuard] },
+  {
+    path: 'cv/list',
+    component: MasterDetailsCvComponent,
+    children: [
+      { path: ':id', component: DetailsCvComponent },
+    ],
+  },
   { path:'cv/search', component: AutocompleteComponent},
   { path: 'cv/:id', component: DetailsCvComponent },
   {
