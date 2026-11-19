@@ -7,8 +7,8 @@ fdescribe("ColorUtComponent", () => {
   let fixture: ComponentFixture<ColorUtComponent>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ColorUtComponent],
-    }).compileComponents();
+    imports: [ColorUtComponent],
+}).compileComponents();
 
     fixture = TestBed.createComponent(ColorUtComponent);
     component = fixture.componentInstance;

@@ -1,0 +1,31 @@
+<form class="container border p-2 bg-light">
+  <h1>TTC Calculator</h1>
+  <div class="row g-0">
+    <div class="col px-1">
+      <input [formField]="ttsForm.pht" class="form-control" type="number">
+      <small>Prix HT</small>
+      @for (error of ttsForm.pht().errors(); track error) {
+        <small class="d-block text-danger">{{ error.message }}</small>
+      }
+    </div>
+    <div class="col px-1">
+      <input [formField]="ttsForm.quantity" class="form-control" type="number">
+      <small>Quantité</small>
+      @for (error of ttsForm.quantity().errors(); track error) {
+        <small class="d-block text-danger">{{ error.message }}</small>
+      }
+    </div>
+    <div class="col px-1">
+      <input [formField]="ttsForm.tva" class="form-control" type="number">
+      <small>TVA</small>
+      @for (error of ttsForm.tva().errors(); track error) {
+        <small class="d-block text-danger">{{ error.message }}</small>
+      }
+    </div>
+  </div>
+  <div class="row g-0">
+    <div class="col alert alert-info m-0">Prix unitaire TTC : {{ puttc() | currency }}</div>
+    <div class="col alert alert-success m-0">Prix total TTC : {{ ptttc() | currency }}</div>
+    <div class="col alert alert-danger m-0">Discount : {{ discount() | currency }}</div>
+  </div>
+</form>

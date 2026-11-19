@@ -1,11 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Cv } from '../model/cv';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EmbaucheService {
-  private embauchees: Cv[] = [];
+
+  // changing the array into a private signal and making it read-only to disable modifications from outside
+  #embauchees = signal<Cv[]>([]);
+  embauchees = this.#embauchees.asReadonly();
 
   constructor() {}
 
@@ -17,7 +20,7 @@ export class EmbaucheService {
    *
    */
   getEmbauchees(): Cv[] {
-    return this.embauchees;
+    return this.embauchees();
   }
 
   /**
@@ -29,10 +32,10 @@ export class EmbaucheService {
    * @returns boolean
    */
   embauche(cv: Cv): boolean {
-    if (this.embauchees.indexOf(cv) == -1) {
-      this.embauchees.push(cv);
-      return true;
+    if (this.embauchees().some((e) => e.id === cv.id)) {
+      return false;
     }
-    return false;
+    this.#embauchees.update((embauchees) => [...embauchees, cv]);
+    return true;
   }
 }
