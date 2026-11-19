@@ -1,10 +1,27 @@
 <h1>Currency Selector</h1>
 <hr>
-<select class="form-control" >
-    <option>country</option>
+<label for="country">Country</label>
+<select
+  id="country"
+  class="form-control"
+  [value]="selectedCountry().name"
+  (change)="selectCountry($any($event.target).value)"
+>
+  @for (country of countries(); track country.name) {
+    <option [value]="country.name">{{ country.name }}</option>
+  }
 </select>
-<select class="form-control">
 
-  <option >currency</option>
-
+<label for="currency">Currency</label>
+<select
+  id="currency"
+  class="form-control"
+  [value]="selectedCurrency()"
+  (change)="selectedCurrency.set($any($event.target).value)"
+>
+  @for (currency of selectedCountry().acceptedCurrencies; track currency) {
+    <option [value]="currency">{{ currency }}</option>
+  }
 </select>
+
+<p>Selected currency: {{ selectedCurrency() }}</p>

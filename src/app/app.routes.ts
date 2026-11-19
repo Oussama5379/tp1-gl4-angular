@@ -1,18 +1,8 @@
 import { Route } from '@angular/router';
-import { TodoComponent } from './todo/todo/todo.component';
-import { MiniWordComponent } from './directives/mini-word/mini-word.component';
-import { ColorComponent } from './components/color/color.component';
 import { FrontComponent } from './templates/front/front.component';
 import { AdminComponent } from './templates/admin/admin.component';
-import { LoginComponent } from './auth/login/login.component';
 import { NF404Component } from './components/nf404/nf404.component';
 import { authGuard } from './auth/guards/auth.guard';
-import { AddCvComponent } from './cv/add-cv/add-cv.component';
-import { CvComponent } from './cv/cv/cv.component';
-import { DetailsCvComponent } from './cv/details-cv/details-cv.component';
-import { RhComponent } from './optimizationPattern/rh/rh.component';
-import { TtcComponent } from './ttc/ttc/ttc.component';
-import { Ttc2Component } from './ttc2/ttc2.component';
 
 export const routes: Route[] = [
   {
@@ -37,6 +27,29 @@ export const routes: Route[] = [
     loadComponent: () =>
       import('./cv/add-cv/add-cv.component').then((c) => c.AddCvComponent),
     canActivate: [authGuard],
+  },
+  {
+    path: 'cv/list',
+    loadComponent: () =>
+      import('./master-details-cv/master-details-cv.component').then(
+        (c) => c.MasterDetailsCvComponent,
+      ),
+    children: [
+      {
+        path: ':id',
+        loadComponent: () =>
+          import('./cv/details-cv/details-cv.component').then(
+            (c) => c.DetailsCvComponent,
+          ),
+      },
+    ],
+  },
+  {
+    path: 'cv/search',
+    loadComponent: () =>
+      import('./cv/autocomplete/autocomplete.component').then(
+        (c) => c.AutocompleteComponent,
+      ),
   },
   {
     path: 'cv/:id',
@@ -70,6 +83,20 @@ export const routes: Route[] = [
         path: 'ttc2',
         loadComponent: () =>
           import('./ttc2/ttc2.component').then((c) => c.Ttc2Component),
+      },
+      {
+        path: 'currency-selector',
+        loadComponent: () =>
+          import('./tp2/currency-selector/country-currency-selector.component').then(
+            (c) => c.CountryCurrencySelectorComponent,
+          ),
+      },
+      {
+        path: 'products-filter',
+        loadComponent: () =>
+          import('./tp2/products-filter/products-filter.component').then(
+            (c) => c.ProductsFilterComponent,
+          ),
       },
     ],
   },

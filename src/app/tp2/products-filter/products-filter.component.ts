@@ -1,11 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { PRODUCTS } from './product.data';
-import { BehaviorSubject } from 'rxjs';
-import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-products-filter',
-  imports: [AsyncPipe],
+  imports: [],
   standalone: true,
   templateUrl: './products-filter.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -13,15 +11,22 @@ import { AsyncPipe } from '@angular/common';
 })
 export class ProductsFilterComponent {
   readonly products = PRODUCTS;
-  protected categories = this.products.map((p) => p.category);
+  readonly categories = [...new Set(this.products.map((product) => product.category))];
+  readonly search = signal('');
+  readonly category = signal('');
+  readonly filteredProducts = computed(() => {
+    const search = this.search().trim().toLowerCase();
+    const category = this.category();
 
-  protected search = new BehaviorSubject<string>('');
-  protected category = new BehaviorSubject<string>('');
-
-
+    return this.products.filter((product) => {
+      const matchesSearch = product.name.toLowerCase().includes(search);
+      const matchesCategory = !category || product.category === category;
+      return matchesSearch && matchesCategory;
+    });
+  });
 
   protected reset() {
-    this.search.next('');
-    this.category.next('');
+    this.search.set('');
+    this.category.set('');
   }
 }
