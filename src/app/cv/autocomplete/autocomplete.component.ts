@@ -1,6 +1,4 @@
 import { Component, inject, ChangeDetectionStrategy, signal, computed, debounced } from "@angular/core";
-import { FormBuilder, AbstractControl, FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { debounceTime, distinctUntilChanged, switchMap, tap } from "rxjs";
 import { CvService } from "../services/cv.service";
 import { ListComponent } from "../list/list.component";
 import { CvCardComponent } from "../cv-card/cv-card.component";
