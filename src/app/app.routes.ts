@@ -19,6 +19,7 @@ export const routes: Route[] = [
   },
   {
     path: 'cv',
+    data: { preload: true },
     loadComponent: () =>
       import('./cv/cv/cv.component').then((c) => c.CvComponent),
   },
@@ -30,6 +31,7 @@ export const routes: Route[] = [
   },
   {
     path: 'cv/list',
+    data: { preload: true },
     loadComponent: () =>
       import('./master-details-cv/master-details-cv.component').then(
         (c) => c.MasterDetailsCvComponent,
@@ -37,6 +39,7 @@ export const routes: Route[] = [
     children: [
       {
         path: ':id',
+        data: { preload: true },
         loadComponent: () =>
           import('./cv/details-cv/details-cv.component').then(
             (c) => c.DetailsCvComponent,

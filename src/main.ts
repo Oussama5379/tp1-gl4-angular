@@ -21,10 +21,12 @@ import {
   withComponentInputBinding,
   withPreloading,
   PreloadAllModules,
+  NoPreloading,
 } from '@angular/router';
 import { routes } from './app/app.routes';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { AppComponent } from './app/app.component';
+import { SelectivePreloadingStrategy } from './app/selective-preloading.strategy';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -47,7 +49,7 @@ bootstrapApplication(AppComponent, {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      withPreloading(PreloadAllModules),
+      withPreloading(SelectivePreloadingStrategy),
     ),
     provideHttpClient(withXhr(), withInterceptors([authInterceptor])),
   ],
