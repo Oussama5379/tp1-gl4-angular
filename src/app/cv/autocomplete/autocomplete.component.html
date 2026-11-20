@@ -1,3 +1,29 @@
-<form [formGroup]="form">
-  <input type="text" class="form-control" formControlName="search" />
-</form>
+<section class="container py-4">
+  <h1>Rechercher un CV</h1>
+
+  <form [formGroup]="form" class="mb-3">
+    <label for="cv-search" class="form-label">Nom du candidat</label>
+    <input
+      id="cv-search"
+      type="search"
+      class="form-control"
+      formControlName="search"
+      placeholder="Saisissez un nom..."
+      autocomplete="off"
+    />
+  </form>
+
+  <p class="text-muted">
+    Les résultats apparaîtront automatiquement après la saisie.
+  </p>
+
+  @if (matchingCvs$ | async; as cvs) {
+    @if (cvs.length > 0) {
+      <app-list [cvs]="cvs" />
+    } @else if (search.value) {
+      <p class="text-muted">Aucun CV trouvé.</p>
+    }
+  }
+
+  <app-cv-card [cv]="selectedCv$ | async" />
+</section>

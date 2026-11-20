@@ -36,6 +36,12 @@
           >Cv</a
         >
         <a
+          class="nav-link"
+          [routerLink]="['cv-search']"
+          routerLinkActive="active text-primary"
+          >CV Search</a
+        >
+        <a
           *ngIf="authService.isAuthenticated()"
           class="nav-link"
           [routerLink]="['cv/add']"
