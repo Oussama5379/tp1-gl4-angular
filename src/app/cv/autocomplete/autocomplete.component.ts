@@ -11,8 +11,6 @@ import {
 } from "rxjs/operators";
 import { Cv } from "../model/cv";
 import { CvService } from "../services/cv.service";
-import { ListComponent } from "../list/list.component";
-import { CvCardComponent } from "../cv-card/cv-card.component";
 
 @Component({
   selector: "app-autocomplete",
